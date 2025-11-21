@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PokéCards - Loja de Cartas Pokémon TCG</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Cabeçalho -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">⚡</span>
+                    <h1>PokéCards</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html" class="active">Início</a></li>
+                        <li><a href="index.html#produtos">Produtos</a></li>
+                        <li><a href="gerenciar.html">Gerenciar</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="container">
+        <!-- Seção Hero -->
+        <section class="hero">
+            <h2>As Melhores Cartas Pokémon TCG</h2>
+            <p>Descubra uma coleção incrível de cartas Pokémon TCG, desde as raridades mais cobiçadas até os decks mais competitivos.</p>
+            <a href="#produtos" class="btn">Explorar Produtos</a>
+        </section>
+
+        <!-- Seção de Recursos -->
+        <section class="features">
+            <div class="feature-card">
+                <h3><span class="feature-icon">🔍</span> Cartas Autênticas</h3>
+                <p>Todas as nossas cartas são 100% originais e verificadas por especialistas em TCG.</p>
+            </div>
+            <div class="feature-card">
+                <h3><span class="feature-icon">🚚</span> Entrega Rápida</h3>
+                <p>Receba suas cartas com segurança e rapidez, com embalagem especial para proteção.</p>
+            </div>
+            <div class="feature-card">
+                <h3><span class="feature-icon">⭐</span> Avaliações Reais</h3>
+                <p>Confie nas opiniões de outros colecionadores e jogadores sobre nossos produtos.</p>
+            </div>
+        </section>
+
+        <!-- Seção de Produtos -->
+        <section id="produtos" class="popular-cards">
+            <h2>Cartas em Destaque</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1626600183916-1e6e1b21363d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Charizard">
+                    <div class="card-info">
+                        <h4>Charizard GX</h4>
+                        <p>Raridade: Ultra Rara</p>
+                        <p class="price">R$ 249,90</p>
+                        <a href="produto_informacoes.html?id=1" class="btn">Ver Detalhes</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1613771404721-1f92d799e49f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Pikachu">
+                    <div class="card-info">
+                        <h4>Pikachu VMAX</h4>
+                        <p>Raridade: Rara</p>
+                        <p class="price">R$ 189,90</p>
+                        <a href="produto_informacoes.html?id=2" class="btn">Ver Detalhes</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1589883661923-6476cb0ae9f2?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Mewtwo">
+                    <div class="card-info">
+                        <h4>Mewtwo EX</h4>
+                        <p>Raridade: Rara Secreta</p>
+                        <p class="price">R$ 319,90</p>
+                        <a href="produto_informacoes.html?id=3" class="btn">Ver Detalhes</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1542779285-015c18b4c0b7?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Blastoise">
+                    <div class="card-info">
+                        <h4>Blastoise V</h4>
+                        <p>Raridade: Ultra Rara</p>
+                        <p class="price">R$ 199,90</p>
+                        <a href="produto_informacoes.html?id=4" class="btn">Ver Detalhes</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Sobre a PokéCards</h3>
+                    <p>Somos uma loja especializada em cartas Pokémon TCG, oferecendo os melhores produtos para colecionadores e jogadores.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Links Rápidos</h3>
+                    <ul>
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="index.html#produtos">Produtos</a></li>
+                        <li><a href="gerenciar.html">Gerenciar</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contato</h3>
+                    <ul>
+                        <li>Email: contato@pokecards.com</li>
+                        <li>Telefone: (11) 9999-9999</li>
+                        <li>Endereço: Rua Pokémon, 123 - São Paulo, SP</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 PokéCards. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

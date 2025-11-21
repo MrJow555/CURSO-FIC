@@ -1,0 +1,59 @@
+-- Tabela Usuario
+CREATE TABLE Usuario (
+    ID_Usuario INTEGER PRIMARY KEY AUTOINCREMENT,
+    Nome TEXT NOT NULL,
+    Email TEXT UNIQUE NOT NULL,
+    Senha TEXT NOT NULL,
+    Data_Cadastro DATE NOT NULL
+);
+
+-- Tabela Carta (Produto)
+CREATE TABLE Carta (
+    ID_Carta INTEGER PRIMARY KEY AUTOINCREMENT,
+    Nome TEXT NOT NULL,
+    Raridade TEXT NOT NULL,
+    Expansao TEXT NOT NULL,
+    Tipo TEXT NOT NULL,
+    Preco DECIMAL(10,2) NOT NULL,
+    Quantidade_Estoque INTEGER NOT NULL,
+    Descricao TEXT,
+    Imagem TEXT
+);
+
+-- Tabela Carrinho
+CREATE TABLE Carrinho (
+    ID_Carrinho INTEGER PRIMARY KEY AUTOINCREMENT,
+    ID_Usuario INTEGER NOT NULL,
+    FOREIGN KEY (ID_Usuario) REFERENCES Usuario(ID_Usuario)
+);
+
+-- Tabela ItemCarrinho
+CREATE TABLE ItemCarrinho (
+    ID_Item INTEGER PRIMARY KEY AUTOINCREMENT,
+    ID_Carrinho INTEGER NOT NULL,
+    ID_Carta INTEGER NOT NULL,
+    Quantidade INTEGER NOT NULL,
+    FOREIGN KEY (ID_Carrinho) REFERENCES Carrinho(ID_Carrinho),
+    FOREIGN KEY (ID_Carta) REFERENCES Carta(ID_Carta)
+);
+
+-- Tabela Pedido
+CREATE TABLE Pedido (
+    ID_Pedido INTEGER PRIMARY KEY AUTOINCREMENT,
+    ID_Usuario INTEGER NOT NULL,
+    Data_Pedido DATE NOT NULL,
+    Valor_Total DECIMAL(10,2) NOT NULL,
+    Status TEXT NOT NULL,
+    FOREIGN KEY (ID_Usuario) REFERENCES Usuario(ID_Usuario)
+);
+
+-- Tabela ItemPedido
+CREATE TABLE ItemPedido (
+    ID_ItemPedido INTEGER PRIMARY KEY AUTOINCREMENT,
+    ID_Pedido INTEGER NOT NULL,
+    ID_Carta INTEGER NOT NULL,
+    Quantidade INTEGER NOT NULL,
+    Preco_Unitario DECIMAL(10,2) NOT NULL,
+    FOREIGN KEY (ID_Pedido) REFERENCES Pedido(ID_Pedido),
+    FOREIGN KEY (ID_Carta) REFERENCES Carta(ID_Carta)
+);

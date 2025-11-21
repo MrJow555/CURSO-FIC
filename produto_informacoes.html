@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhes do Produto - PokéCards</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Cabeçalho -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">⚡</span>
+                    <h1>PokéCards</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="index.html#produtos">Produtos</a></li>
+                        <li><a href="gerenciar.html">Gerenciar</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="container">
+        <div class="product-detail">
+            <div class="product-image">
+                <img id="product-img" src="" alt="Produto">
+            </div>
+            <div class="product-info">
+                <h3 id="product-name">Carregando...</h3>
+                <div class="product-description">
+                    <p id="product-desc">Carregando descrição...</p>
+                    <p><strong>Tipo:</strong> <span id="product-type">-</span></p>
+                    <p><strong>Raridade:</strong> <span id="product-rarity">-</span></p>
+                    <p><strong>Condição:</strong> <span id="product-condition">-</span></p>
+                </div>
+                <div class="product-price" id="product-price">R$ 0,00</div>
+                <div class="add-to-cart">
+                    <div class="quantity">
+                        <button id="decrease-qty">-</button>
+                        <input type="number" id="quantity" value="1" min="1">
+                        <button id="increase-qty">+</button>
+                    </div>
+                    <button class="btn" id="add-to-cart-btn">Adicionar ao Carrinho</button>
+                </div>
+                <a href="index.html#produtos" class="btn secondary">Voltar aos Produtos</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Rodapé -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Sobre a PokéCards</h3>
+                    <p>Somos uma loja especializada em cartas Pokémon TCG, oferecendo os melhores produtos para colecionadores e jogadores.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Links Rápidos</h3>
+                    <ul>
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="index.html#produtos">Produtos</a></li>
+                        <li><a href="gerenciar.html">Gerenciar</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contato</h3>
+                    <ul>
+                        <li>Email: contato@pokecards.com</li>
+                        <li>Telefone: (11) 9999-9999</li>
+                        <li>Endereço: Rua Pokémon, 123 - São Paulo, SP</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 PokéCards. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Carregar dados do produto baseado no ID da URL
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('id');
+            
+            const products = {
+                '1': {
+                    name: "Charizard GX",
+                    type: "Fogo",
+                    rarity: "Ultra Rara",
+                    condition: "Nova",
+                    price: 249.90,
+                    image: "https://images.unsplash.com/photo-1626600183916-1e6e1b21363d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+                    description: "Charizard GX é uma das cartas mais icônicas e poderosas do Pokémon TCG. Com seu ataque GX devastador, esta carta é essencial para qualquer deck de tipo Fogo."
+                },
+                '2': {
+                    name: "Pikachu VMAX",
+                    type: "Elétrico",
+                    rarity: "Rara",
+                    condition: "Nova",
+                    price: 189.90,
+                    image: "https://images.unsplash.com/photo-1613771404721-1f92d799e49f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+                    description: "Pikachu VMAX é uma carta extremamente popular, conhecida por sua fofura e poder de ataque. Perfeita para colecionadores e jogadores competitivos."
+                },
+                '3': {
+                    name: "Mewtwo EX",
+                    type: "Psíquico",
+                    rarity: "Rara Secreta",
+                    condition: "Nova",
+                    price: 319.90,
+                    image: "https://images.unsplash.com/photo-1589883661923-6476cb0ae9f2?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+                    description: "Mewtwo EX é uma carta rara secreta com poderes psíquicos incríveis. Uma adição valiosa para qualquer coleção de cartas Pokémon."
+                },
+                '4': {
+                    name: "Blastoise V",
+                    type: "Água",
+                    rarity: "Ultra Rara",
+                    condition: "Nova",
+                    price: 199.90,
+                    image: "https://images.unsplash.com/photo-1542779285-015c18b4c0b7?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+                    description: "Blastoise V é uma carta poderosa do tipo Água, conhecida por sua resistência e ataques devastadores. Ideal para decks defensivos."
+                }
+            };
+
+            const product = products[productId] || products['1'];
+
+            // Preencher dados do produto
+            document.getElementById('product-img').src = product.image;
+            document.getElementById('product-img').alt = product.name;
+            document.getElementById('product-name').textContent = product.name;
+            document.getElementById('product-desc').textContent = product.description;
+            document.getElementById('product-type').textContent = product.type;
+            document.getElementById('product-rarity').textContent = product.rarity;
+            document.getElementById('product-condition').textContent = product.condition;
+            document.getElementById('product-price').textContent = `R$ ${product.price.toFixed(2)}`;
+
+            // Atualizar título da página
+            document.title = `${product.name} - PokéCards`;
+        });
+    </script>
+</body>
+</html>
